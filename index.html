@@ -187,6 +187,27 @@ pauseBtn.addEventListener('click',()=>{
  if(grid)paint();say("Animation stopped. Your clear ASCII face is still shown.");
 });
 renderBtn.addEventListener('click',renderAscii);
-</script>
+ const saveBtn=document.createElement('button');
+saveBtn.textContent='Download';
+renderBtn.parentNode.appendChild(saveBtn);
+saveBtn.addEventListener('click',()=>{
+  if(!grid){say("Pehle ASCII banaiye.");return;}
+  const c=ctx.canvas;
+  const out=document.createElement('canvas');
+  out.width=c.width; out.height=c.height;
+  const o=out.getContext('2d');
+  let bg=getComputedStyle(c).backgroundColor;
+  if(bg==='rgba(0, 0, 0, 0)') bg=getComputedStyle(document.body).backgroundColor;
+  o.fillStyle=bg;
+  o.fillRect(0,0,out.width,out.height);
+  o.drawImage(c,0,0);
+  const a=document.createElement('a');
+  a.href=out.toDataURL('image/png');
+  a.download='ascii-face.png';
+  a.click();
+});
+ </script>
 </body>
 </html>
+ 
+
